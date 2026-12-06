@@ -1,0 +1,10 @@
+﻿__pycache__/
+*.pyc
+.env
+*.pkl
+*.db
+*.sqlite
+powerbi/data/fact_sales.csv
+data/events.csv
+data/sales_clean.csv
+outputs/dashboard_fallback.html

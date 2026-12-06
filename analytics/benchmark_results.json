@@ -1,0 +1,315 @@
+{
+  "summary": {
+    "runs_per_cell": 7,
+    "scenarios": [
+      "full_year",
+      "mobile",
+      "india_h1",
+      "email_desktop"
+    ],
+    "dashboard_total_before_ms": 919.2,
+    "dashboard_total_after_ms": 290.8,
+    "endpoint_latency_reduction_pct_no_cache": 68.4,
+    "per_page": {
+      "overview": {
+        "before_ms": 190.83,
+        "after_ms": 48.94,
+        "reduction_pct": 74.4
+      },
+      "funnel": {
+        "before_ms": 222.82,
+        "after_ms": 8.51,
+        "reduction_pct": 96.2
+      },
+      "cohorts": {
+        "before_ms": 97.25,
+        "after_ms": 68.47,
+        "reduction_pct": 29.6
+      },
+      "ab": {
+        "before_ms": 81.18,
+        "after_ms": 32.65,
+        "reduction_pct": 59.8
+      },
+      "behavior": {
+        "before_ms": 327.09,
+        "after_ms": 132.25,
+        "reduction_pct": 59.6
+      }
+    },
+    "warm_cache_median_ms": {
+      "overview": 3.44,
+      "funnel": 2.37,
+      "cohorts": 2.39,
+      "ab": 2.17,
+      "behavior": 2.36
+    },
+    "db_execution_ms_before": {
+      "overview": 419.85,
+      "funnel": 620.74,
+      "cohorts": 188.02,
+      "ab": 189.25,
+      "behavior": 851.55
+    },
+    "db_execution_ms_after": {
+      "overview": 76.25,
+      "funnel": 9.12,
+      "cohorts": 127.99,
+      "ab": 68.84,
+      "behavior": 341.38
+    },
+    "db_execution_reduction_pct": 72.5,
+    "meets_35pct_target": true,
+    "note": "Measured on this machine against 120k events, localhost, single client. Absolute numbers will differ elsewhere."
+  },
+  "http_before": {
+    "overview/full_year": {
+      "median_ms": 353.98,
+      "p95_ms": 358.96
+    },
+    "overview/mobile": {
+      "median_ms": 200.2,
+      "p95_ms": 212.87
+    },
+    "overview/india_h1": {
+      "median_ms": 121.56,
+      "p95_ms": 131.08
+    },
+    "overview/email_desktop": {
+      "median_ms": 87.58,
+      "p95_ms": 106.52
+    },
+    "funnel/full_year": {
+      "median_ms": 610.45,
+      "p95_ms": 613.28
+    },
+    "funnel/mobile": {
+      "median_ms": 113.26,
+      "p95_ms": 113.82
+    },
+    "funnel/india_h1": {
+      "median_ms": 111.62,
+      "p95_ms": 126.38
+    },
+    "funnel/email_desktop": {
+      "median_ms": 55.94,
+      "p95_ms": 56.46
+    },
+    "cohorts/full_year": {
+      "median_ms": 163.06,
+      "p95_ms": 171.96
+    },
+    "cohorts/mobile": {
+      "median_ms": 124.17,
+      "p95_ms": 127.53
+    },
+    "cohorts/india_h1": {
+      "median_ms": 56.73,
+      "p95_ms": 84.08
+    },
+    "cohorts/email_desktop": {
+      "median_ms": 45.02,
+      "p95_ms": 66.27
+    },
+    "ab/full_year": {
+      "median_ms": 175.61,
+      "p95_ms": 180.99
+    },
+    "ab/mobile": {
+      "median_ms": 88.49,
+      "p95_ms": 91.31
+    },
+    "ab/india_h1": {
+      "median_ms": 31.71,
+      "p95_ms": 33.88
+    },
+    "ab/email_desktop": {
+      "median_ms": 28.91,
+      "p95_ms": 29.32
+    },
+    "behavior/full_year": {
+      "median_ms": 722.2,
+      "p95_ms": 780.86
+    },
+    "behavior/mobile": {
+      "median_ms": 344.0,
+      "p95_ms": 386.8
+    },
+    "behavior/india_h1": {
+      "median_ms": 146.26,
+      "p95_ms": 147.39
+    },
+    "behavior/email_desktop": {
+      "median_ms": 95.91,
+      "p95_ms": 97.46
+    }
+  },
+  "http_after": {
+    "overview/full_year": {
+      "median_ms": 68.13,
+      "p95_ms": 71.96
+    },
+    "overview/mobile": {
+      "median_ms": 59.34,
+      "p95_ms": 59.99
+    },
+    "overview/india_h1": {
+      "median_ms": 29.18,
+      "p95_ms": 29.85
+    },
+    "overview/email_desktop": {
+      "median_ms": 39.1,
+      "p95_ms": 40.63
+    },
+    "funnel/full_year": {
+      "median_ms": 11.38,
+      "p95_ms": 11.89
+    },
+    "funnel/mobile": {
+      "median_ms": 10.11,
+      "p95_ms": 10.41
+    },
+    "funnel/india_h1": {
+      "median_ms": 6.53,
+      "p95_ms": 6.75
+    },
+    "funnel/email_desktop": {
+      "median_ms": 6.0,
+      "p95_ms": 6.19
+    },
+    "cohorts/full_year": {
+      "median_ms": 127.81,
+      "p95_ms": 130.09
+    },
+    "cohorts/mobile": {
+      "median_ms": 85.38,
+      "p95_ms": 97.2
+    },
+    "cohorts/india_h1": {
+      "median_ms": 32.27,
+      "p95_ms": 37.15
+    },
+    "cohorts/email_desktop": {
+      "median_ms": 28.41,
+      "p95_ms": 28.8
+    },
+    "ab/full_year": {
+      "median_ms": 66.43,
+      "p95_ms": 87.92
+    },
+    "ab/mobile": {
+      "median_ms": 41.3,
+      "p95_ms": 42.9
+    },
+    "ab/india_h1": {
+      "median_ms": 12.5,
+      "p95_ms": 13.88
+    },
+    "ab/email_desktop": {
+      "median_ms": 10.37,
+      "p95_ms": 10.45
+    },
+    "behavior/full_year": {
+      "median_ms": 299.61,
+      "p95_ms": 372.78
+    },
+    "behavior/mobile": {
+      "median_ms": 144.47,
+      "p95_ms": 145.61
+    },
+    "behavior/india_h1": {
+      "median_ms": 46.36,
+      "p95_ms": 49.13
+    },
+    "behavior/email_desktop": {
+      "median_ms": 38.58,
+      "p95_ms": 39.08
+    }
+  },
+  "explain_before": {
+    "overview": {
+      "statements": 6,
+      "execution_ms": 419.85,
+      "node_types": [
+        "Seq Scan"
+      ]
+    },
+    "funnel": {
+      "statements": 1,
+      "execution_ms": 620.74,
+      "node_types": [
+        "Seq Scan",
+        "Subquery Scan"
+      ]
+    },
+    "cohorts": {
+      "statements": 1,
+      "execution_ms": 188.02,
+      "node_types": [
+        "CTE Scan",
+        "Seq Scan",
+        "Subquery Scan"
+      ]
+    },
+    "ab": {
+      "statements": 1,
+      "execution_ms": 189.25,
+      "node_types": [
+        "Seq Scan"
+      ]
+    },
+    "behavior": {
+      "statements": 5,
+      "execution_ms": 851.55,
+      "node_types": [
+        "Seq Scan",
+        "Subquery Scan"
+      ]
+    }
+  },
+  "explain_after": {
+    "overview": {
+      "statements": 6,
+      "execution_ms": 76.25,
+      "node_types": [
+        "Bitmap Heap Scan",
+        "Bitmap Index Scan",
+        "CTE Scan",
+        "Index Scan",
+        "Seq Scan"
+      ]
+    },
+    "funnel": {
+      "statements": 1,
+      "execution_ms": 9.12,
+      "node_types": [
+        "Seq Scan"
+      ]
+    },
+    "cohorts": {
+      "statements": 1,
+      "execution_ms": 127.99,
+      "node_types": [
+        "CTE Scan",
+        "Index Only Scan",
+        "Seq Scan"
+      ]
+    },
+    "ab": {
+      "statements": 1,
+      "execution_ms": 68.84,
+      "node_types": [
+        "Seq Scan"
+      ]
+    },
+    "behavior": {
+      "statements": 5,
+      "execution_ms": 341.38,
+      "node_types": [
+        "Seq Scan"
+      ]
+    }
+  },
+  "plan_before": "Aggregate  (cost=4318.34..4318.35 rows=1 width=8) (actual time=25.589..25.590 rows=1 loops=1)\n  Buffers: shared hit=1880\n  ->  Sort  (cost=4315.33..4316.84 rows=602 width=8) (actual time=24.565..24.928 rows=5649 loops=1)\n        Sort Key: user_id\n        Sort Method: quicksort  Memory: 281kB\n        Buffers: shared hit=1880\n        ->  Seq Scan on events e  (cost=0.00..4287.54 rows=602 width=8) (actual time=0.879..21.287 rows=5649 loops=1)\n              Filter: ((date(event_timestamp) >= '2025-03-01'::date) AND (date(event_timestamp) <= '2025-03-31'::date))\n              Rows Removed by Filter: 114728\n              Buffers: shared hit=1880\nPlanning Time: 0.090 ms\nExecution Time: 25.619 ms",
+  "plan_after": "Aggregate  (cost=922.98..922.99 rows=1 width=8) (actual time=1.075..1.076 rows=1 loops=1)\n  Buffers: shared hit=149\n  ->  Sort  (cost=911.02..917.00 rows=2393 width=8) (actual time=0.743..0.855 rows=2345 loops=1)\n        Sort Key: user_id\n        Sort Method: quicksort  Memory: 133kB\n        Buffers: shared hit=149\n        ->  Bitmap Heap Scan on mv_user_day  (cost=36.82..776.71 rows=2393 width=8) (actual time=0.084..0.525 rows=2345 loops=1)\n              Recheck Cond: ((event_date >= '2025-03-01'::date) AND (event_date <= '2025-03-31'::date))\n              Heap Blocks: exact=145\n              Buffers: shared hit=149\n              ->  Bitmap Index Scan on ix_mvud_date  (cost=0.00..36.22 rows=2393 width=0) (actual time=0.063..0.063 rows=2345 loops=1)\n                    Index Cond: ((event_date >= '2025-03-01'::date) AND (event_date <= '2025-03-31'::date))\n                    Buffers: shared hit=4\nPlanning Time: 0.096 ms\nExecution Time: 1.101 ms"
+}

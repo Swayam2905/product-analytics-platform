@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Analytics Platform</title>
+<style>
+:root{--navy:#1F3A5F;--gold:#C8A02B;--bg:#F4F1EA}*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:var(--bg);color:#1B1B1B}
+header{background:var(--navy);color:#fff;padding:12px 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}header h1{margin:0;font-size:20px}header small{color:var(--gold)}
+nav{display:flex;gap:6px;padding:10px 24px;background:#fff;border-bottom:1px solid #ddd;flex-wrap:wrap;align-items:center;font-size:13px}
+nav button{border:0;padding:8px 14px;background:#eee;border-radius:5px;cursor:pointer;font-weight:600}nav button.on{background:var(--gold);color:#fff}
+nav label{margin-left:12px}select,input{padding:5px}
+.page{display:none;padding:14px 24px}.page.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:#fff;border:1px solid #e3e3e3;border-radius:6px;padding:10px 14px}.kpi b{display:block;font-size:20px;color:var(--navy)}.kpi span{font-size:12px;color:#666}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:12px}.card{background:#fff;border:1px solid #e3e3e3;border-radius:6px;padding:8px;overflow:auto}
+.card h3{margin:4px 6px 8px;font-size:14px}.wide{grid-column:1/-1}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:4px 8px;border-bottom:1px solid #eee;text-align:right}th{background:var(--navy);color:#fff}td:first-child,th:first-child{text-align:left}
+.verdict{padding:10px 14px;border-radius:6px;margin:8px 0;font-size:14px}.sig{background:#e4f3ea}.nosig{background:#fdf1d8}.note{font-size:12px;color:#666;margin:6px}
+</style></head><body>
+<header><h1>Product Analytics Platform <small>| SYNTHETIC DEMO DATA | 12 months of user events</small></h1><div id="health"></div></header>
+<nav>
+<button class="on" data-p="overview">1 Product Overview</button><button data-p="funnel">2 Funnel</button><button data-p="cohorts">3 Cohorts</button>
+<button data-p="ab">4 A/B Testing</button><button data-p="behavior">5 User Behaviour</button>
+<label>From <input type="date" id="fFrom"></label><label>To <input type="date" id="fTo"></label>
+<label>Device <select id="fDevice"><option value="">All</option></select></label>
+<label>Country <select id="fCountry"><option value="">All</option></select></label>
+<label>Source <select id="fSource"><option value="">All</option></select></label>
+</nav>
+<div id="overview" class="page on"><div class="kpis" id="k_overview"></div><div class="grid">
+<div class="card wide"><h3>Engagement trend: daily active users</h3><div id="c_dau"></div></div>
+<div class="card"><h3>Daily revenue</h3><div id="c_rev"></div></div><div class="card"><h3>Events per active user (daily)</h3><div id="c_epu"></div></div></div></div>
+<div id="funnel" class="page"><div class="kpis" id="k_funnel"></div><div class="grid">
+<div class="card"><h3>Five-stage funnel</h3><div id="c_funnel"></div></div><div class="card"><h3>Stage conversion and drop-off</h3><div id="t_funnel"></div></div>
+<div class="card wide"><h3>Conversion trend by month of first visit (visit to purchase)</h3><div id="c_ftrend"></div></div></div><div class="note" id="d_funnel"></div></div>
+<div id="cohorts" class="page"><div class="grid"><div class="card wide"><h3>Monthly retention cohorts (% of cohort active in month k)</h3><div id="c_heat"></div></div>
+<div class="card"><h3>Cohort size</h3><div id="c_csize"></div></div><div class="card"><h3>Retention curves (selected cohorts)</h3><div id="c_cmp"></div></div></div><div class="note" id="d_cohort"></div></div>
+<div id="ab" class="page"><div id="ab_verdict"></div><div class="kpis" id="k_ab"></div><div class="grid">
+<div class="card"><h3>Conversion rate by group (95% CI of each rate)</h3><div id="c_ab"></div></div><div class="card"><h3>Test details</h3><div id="t_ab"></div></div></div></div>
+<div id="behavior" class="page"><div class="grid">
+<div class="card"><h3>Device breakdown (users and conversion)</h3><div id="c_dev"></div></div><div class="card"><h3>Traffic sources (users and conversion)</h3><div id="c_src"></div></div>
+<div class="card"><h3>Session analysis</h3><div id="t_sess"></div><div id="c_sess"></div></div><div class="card"><h3>Product interaction trend (top 5 products by views)</h3><div id="c_prod"></div></div></div></div>
+<script src="/static/plotly.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),fmt=(x,d=0)=>x==null?'n/a':Number(x).toLocaleString('en-IN',{maximumFractionDigits:d}),pct=(x,d=1)=>x==null?'n/a':(x*100).toFixed(d)+'%';
+const lay=(e={})=>Object.assign({margin:{l:55,r:15,t:10,b:45},height:300,font:{family:'Segoe UI'},colorway:['#C8A02B','#1F3A5F','#3E8E7E','#D1495B','#6C5B7B']},e);
+const kpi=(id,items)=>$(id).innerHTML=items.map(([l,v])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+const tbl=(cols,rows)=>'<table><tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(v=>`<td>${v??''}</td>`).join('')+'</tr>').join('')+'</table>';
+let page='overview';
+const qs=()=>{const p=new URLSearchParams({start_date:$('fFrom').value,end_date:$('fTo').value});
+ [['device','fDevice'],['country','fCountry'],['source','fSource']].forEach(([k,i])=>{if($(i).value)p.set(k,$(i).value)});return p.toString()};
+const get=async p=>{const r=await fetch(`/api/v2/${p}?`+qs());if(!r.ok)throw new Error((await r.json()).detail);return r.json()};
+const R={
+async overview(){const d=await get('overview'),k=d.kpis;
+ kpi('k_overview',[['Avg DAU',fmt(k.dau_average)],['MAU (rolling 30d)',fmt(k.mau_rolling_30d)],['Conversion rate',pct(k.conversion_rate,2)],['Revenue',fmt(k.revenue)],['Active users',fmt(k.active_users)],
+  ['Retention (M-1 to M)',pct(k.retention_rate)],['Churn rate',pct(k.churn_rate)],['Avg session (s)',fmt(k.avg_session_duration_s)],['ARPU',fmt(k.arpu,2)],['Purchase frequency',fmt(k.purchase_frequency,2)],['Repeat purchase rate',pct(k.repeat_purchase_rate)]]);
+ const t=d.engagement_trend,x=t.map(r=>r.date);
+ Plotly.react('c_dau',[{x,y:t.map(r=>r.dau),type:'scatter',fill:'tozeroy',line:{color:'#1F3A5F'}}],lay());
+ Plotly.react('c_rev',[{x,y:t.map(r=>r.revenue),type:'bar',marker:{color:'#C8A02B'}}],lay());
+ Plotly.react('c_epu',[{x,y:t.map(r=>r.events/Math.max(r.dau,1)),type:'scatter',line:{color:'#3E8E7E'}}],lay());},
+async funnel(){const d=await get('funnel'),s=d.stages;
+ kpi('k_funnel',[['Overall conversion (visit to purchase)',pct(d.overall_conversion,2)],['Biggest drop-off',d.biggest_drop_off],['Biggest drop-off rate',pct(d.biggest_drop_off_rate)],['Entrants',fmt(s[0].users)]]);
+ Plotly.react('c_funnel',[{type:'funnel',y:s.map(r=>r.stage),x:s.map(r=>r.users),textinfo:'value+percent initial',marker:{color:['#1F3A5F','#2F5D8A','#3E8E7E','#C8A02B','#D1495B']}}],lay({margin:{l:110,r:15,t:10,b:10}}));
+ $('t_funnel').innerHTML=tbl(['Stage','Users','Conv. from previous','Drop-off','From top'],s.map(r=>[r.stage,fmt(r.users),pct(r.conversion_from_previous),pct(r.drop_off_from_previous),pct(r.conversion_from_top,2)]));
+ Plotly.react('c_ftrend',[{x:d.monthly_trend.map(r=>r.month),y:d.monthly_trend.map(r=>r.conversion*100),type:'scatter',mode:'lines+markers',line:{color:'#D1495B'}}],lay({yaxis:{title:'%'}}));
+ $('d_funnel').textContent=d.definition;},
+async cohorts(){const d=await get('cohorts'),c=d.cohorts;
+ Plotly.react('c_heat',[{type:'heatmap',z:c.map(r=>r.retention_pct),x:[...Array(12).keys()].map(i=>'M'+i),y:c.map(r=>r.cohort.slice(0,7)),colorscale:'YlGnBu',reversescale:true,
+  text:c.map(r=>r.retention_pct.map(v=>v==null?'':v.toFixed(0)+'%')),texttemplate:'%{text}',hoverongaps:false}],lay({height:420,margin:{l:90,r:15,t:10,b:45},yaxis:{autorange:'reversed'}}));
+ Plotly.react('c_csize',[{type:'bar',x:c.map(r=>r.cohort.slice(0,7)),y:c.map(r=>r.size),marker:{color:'#1F3A5F'}}],lay());
+ Plotly.react('c_cmp',c.filter((_,i)=>i%3==0).map(r=>({x:[...Array(12).keys()],y:r.retention_pct,name:r.cohort.slice(0,7),mode:'lines+markers',connectgaps:false})),lay({xaxis:{title:'Months since first activity'},yaxis:{title:'% active'}}));
+ $('d_cohort').textContent=d.definition+' Cohort analysis follows the SAME users over time; a plain monthly aggregate (e.g. MAU) mixes new and old users and cannot show whether older users stay.';},
+async ab(){const d=await get('ab');
+ if(d.error){$('ab_verdict').innerHTML=`<div class="verdict nosig">${d.error}</div>`;return}
+ $('ab_verdict').innerHTML=`<div class="verdict ${d.significant?'sig':'nosig'}"><b>${d.significant?'Statistically significant':'Not statistically significant'}</b> (p = ${d.p_value.toExponential(2)}, alpha = ${d.alpha}). ${d.conclusion}</div>`;
+ kpi('k_ab',[['Control users',fmt(d.control.users)],['Variant users',fmt(d.variant.users)],['Control conversion',pct(d.control.conversion_rate,2)],['Variant conversion',pct(d.variant.conversion_rate,2)],
+  ['Absolute difference',(d.absolute_difference*100).toFixed(2)+' pp'],['Relative uplift',pct(d.relative_uplift)],['95% CI of difference',`${(d.confidence_interval_95[0]*100).toFixed(2)} to ${(d.confidence_interval_95[1]*100).toFixed(2)} pp`]]);
+ const ci=g=>{const p=g.conversion_rate,se=Math.sqrt(p*(1-p)/g.users)*1.96;return se*100};
+ Plotly.react('c_ab',[{type:'bar',x:['Control','Variant'],y:[d.control.conversion_rate*100,d.variant.conversion_rate*100],marker:{color:['#8D99AE','#C8A02B']},error_y:{type:'data',array:[ci(d.control),ci(d.variant)]}}],lay({yaxis:{title:'Conversion %'}}));
+ $('t_ab').innerHTML=tbl(['Item','Value'],[['Test','Two-sided two-proportion z-test'],['z statistic',d.z_statistic.toFixed(3)],['p-value',d.p_value.toExponential(3)],
+  ['Sample ratio check (chi-square p)',d.sample_ratio_mismatch.p_value.toFixed(3)+(d.sample_ratio_mismatch.mismatch_suspected?' (MISMATCH)':' (ok)')],
+  ['Min detectable diff (80% power)',(d.minimum_detectable_effect_80pct_power*100).toFixed(2)+' pp'],['Null',d.null_hypothesis],['Alternative',d.alternative_hypothesis]]);},
+async behavior(){const d=await get('behavior');
+ const dual=(id,rows)=>Plotly.react(id,[{type:'bar',x:rows.map(r=>r.name),y:rows.map(r=>r.users),name:'Users',marker:{color:'#1F3A5F'}},
+   {type:'scatter',mode:'lines+markers',x:rows.map(r=>r.name),y:rows.map(r=>r.conversion_rate*100),yaxis:'y2',name:'Conversion %',line:{color:'#C8A02B'}}],lay({yaxis2:{overlaying:'y',side:'right',title:'Conv %'}}));
+ dual('c_dev',d.device);dual('c_src',d.traffic_source);
+ const s=d.sessions;$('t_sess').innerHTML=tbl(['Metric','Value'],[['Sessions',fmt(s.sessions)],['Sessions per user',fmt(s.sessions_per_user,2)],['Avg events per session',fmt(s.avg_events_per_session,2)],['Avg duration (s, sessions with >=2 events)',fmt(s.avg_duration_s)]]);
+ Plotly.react('c_sess',[{type:'bar',x:Object.keys(s.duration_buckets),y:Object.values(s.duration_buckets),marker:{color:'#3E8E7E'}}],lay({height:220}));
+ const prods=d.top_products;Plotly.react('c_prod',prods.map(p=>({x:d.product_trend.filter(r=>r.product_id==p).map(r=>r.month),y:d.product_trend.filter(r=>r.product_id==p).map(r=>r.views),name:p,mode:'lines+markers'})),lay({yaxis:{title:'Product views'}}));}
+};
+async function show(){try{await R[page]()}catch(e){alert(e.message)}}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));page=b.dataset.p;$(page).classList.add('on');show()});
+['fFrom','fTo','fDevice','fCountry','fSource'].forEach(i=>$(i).onchange=show);
+(async()=>{const h=await (await fetch('/health')).json();$('health').textContent=`DB ${h.database} | ${fmt(h.events)} events | optimised: ${h.optimised}`;
+ const o=await (await fetch('/api/filters')).json();
+ o.device_type.forEach(v=>$('fDevice').add(new Option(v,v)));o.country.forEach(v=>$('fCountry').add(new Option(v,v)));o.traffic_source.forEach(v=>$('fSource').add(new Option(v,v)));
+ $('fFrom').value=o.min_date;$('fTo').value=o.max_date;show()})();
+</script></body></html>
